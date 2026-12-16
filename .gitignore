@@ -1,0 +1,31 @@
+# Local tools, temporary renders and compiled test programs
+/work/.tools/
+/work/check-sign-in/
+/work/*.exe
+/work/*.png
+/work/*.gif
+/work/*.pdb
+/work/*.xml
+/work/*.xml.new
+/work/Probe.cs
+/work/PairTest.cs
+/work/InstalledCheck.cs
+/work/bin/
+/work/obj/
+/.vs/
+/.vscode/
+*.user
+*.suo
+*.lnk
+*.log
+Thumbs.db
+Desktop.ini
+
+# Machine-local settings and credentials
+settings.xml
+settings.mini.xml
+.env
+.env.*
+*.pfx
+*.pem
+*.key

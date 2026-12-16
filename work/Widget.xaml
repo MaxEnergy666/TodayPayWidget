@@ -1,0 +1,153 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="实时工资" Style="{StaticResource Float}" ShowInTaskbar="False"
+        Width="304" Height="215" WindowStyle="None" ResizeMode="NoResize"
+        AllowsTransparency="True" Topmost="True" ShowActivated="False">
+  <Grid Margin="12" x:Name="WidgetRoot" ToolTipService.InitialShowDelay="350">
+    <Border x:Name="CardShadow" Style="{StaticResource Shadow}"/>
+    <Border Style="{StaticResource Card}" x:Name="Face">
+      <Grid x:Name="CardContent">
+        <Grid Margin="17,0" x:Name="Full">
+          <Grid.RowDefinitions>
+            <RowDefinition Height="41"/>
+            <RowDefinition Height="53"/>
+            <RowDefinition Height="13"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+          </Grid.RowDefinitions>
+          <Grid Margin="0,6,-8,0">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+              <Grid Width="20" Height="20" Margin="0,0,8,0" SnapsToDevicePixels="False">
+                <Path Fill="#AB7C44" Data="M1,6 C1,4 2,3 4,3 L13,1.1 Q16,0.7 16,3 L16,7 L1,7 Z"/>
+                <Rectangle Margin="1,4.6,1,1.5" RadiusX="3" RadiusY="3" Fill="#EBC484" Stroke="#FFF8E5" StrokeThickness="1"/>
+                <Rectangle Margin="11,8.6,0.5,5.5" RadiusX="2.4" RadiusY="2.4" Fill="#94662C"/>
+                <Ellipse Width="2.3" Height="2.3" Fill="#FFF4D6" Margin="10,3.1,0,0"/>
+              </Grid>
+              <TextBlock Text="今日已赚" FontWeight="SemiBold" FontSize="13" Foreground="#635139" VerticalAlignment="Center"/>
+              <Button x:Name="Demo" Style="{StaticResource Click}" FontSize="11" Padding="6,2" Margin="8,0,0,0" Background="#F6E6C2" Foreground="#895C23" Content="示例" ToolTip="正在使用示例日薪，点击修改"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+              <Button x:Name="Settings" Style="{StaticResource IconButton}" ToolTip="计薪设置" AutomationProperties.Name="计薪设置">
+                <Viewbox Width="16.5" Height="16.5">
+                  <Canvas Width="24" Height="24">
+                    <Path Style="{StaticResource LineIcon}" StrokeThickness="2" Data="M9.36,4.05 L10,1.95 14,1.95 14.64,4.05 17.35,5.65 19.48,5.15 21.48,8.6 20,10.2 20,13.8 21.48,15.4 19.48,18.85 17.35,18.35 14.64,19.95 14,22.05 10,22.05 9.36,19.95 6.65,18.35 4.52,18.85 2.52,15.4 4,13.8 4,10.2 2.52,8.6 4.52,5.15 6.65,5.65 Z M15.25,12 A3.25,3.25 0 1 0 8.75,12 A3.25,3.25 0 1 0 15.25,12 Z"/>
+                  </Canvas>
+                </Viewbox>
+              </Button>
+              <Button x:Name="Fold" Style="{StaticResource IconButton}" ToolTip="收起为迷你悬浮窗" AutomationProperties.Name="迷你模式">
+                <Path Style="{StaticResource LineIcon}" Data="M 1,1 L11,1"/>
+              </Button>
+              <Button x:Name="Exit" Style="{StaticResource IconButton}" ToolTip="退出实时工资" AutomationProperties.Name="退出">
+                <Path Style="{StaticResource LineIcon}" Data="M1,1 L10,10 M10,1 L1,10"/>
+              </Button>
+            </StackPanel>
+          </Grid>
+          <Grid Grid.Row="1" Margin="0,-4,0,0">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+            <Viewbox Stretch="Uniform" StretchDirection="DownOnly" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="0,0,6,0">
+              <StackPanel x:Name="DailyAmount" Orientation="Horizontal" Cursor="Hand" Background="Transparent">
+                <TextBlock Text="¥" Foreground="{StaticResource Accent}" FontFamily="Segoe UI Semibold" FontSize="25" VerticalAlignment="Bottom" Margin="0,0,6,5"/>
+                <Grid UseLayoutRounding="False" SnapsToDevicePixels="False">
+                  <TextBlock x:Name="Money" Text="0.00" FontSize="39" FontFamily="Segoe UI Semibold" Typography.NumeralAlignment="Tabular" TextOptions.TextFormattingMode="Ideal"/>
+                </Grid>
+              </StackPanel>
+            </Viewbox>
+            <StackPanel Grid.Column="1" x:Name="StateGroup" VerticalAlignment="Center" Orientation="Horizontal" Margin="0,8,0,0">
+              <Ellipse x:Name="Light" Style="{StaticResource StatusDot}" Margin="0,0,6,0"/>
+              <TextBlock x:Name="State" Text="计薪中" FontSize="12" Foreground="{StaticResource Accent}" VerticalAlignment="Center"/>
+            </StackPanel>
+          </Grid>
+          <Border Grid.Row="2" Background="#EDE3C9" CornerRadius="3" Height="5" x:Name="Track" VerticalAlignment="Center">
+            <Border x:Name="Bar" Width="0" CornerRadius="3" HorizontalAlignment="Left">
+              <Border.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                  <GradientStop Offset="0" Color="#C59A58"/><GradientStop Offset="1" Color="#DFB773"/>
+                </LinearGradientBrush>
+              </Border.Background>
+            </Border>
+          </Border>
+          <Grid Grid.Row="3" Margin="0,4,0,9">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" x:Name="Duration">
+              <Grid Width="14" Height="14" SnapsToDevicePixels="False" Margin="0,1,6,0">
+                <Ellipse Stroke="{StaticResource Dim}" Margin="0.6" StrokeThickness="1.2"/>
+                <Path Data="M7,3.7 L7,7.1 9.35,8.6" Stroke="{StaticResource Dim}" StrokeThickness="1.2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"/>
+              </Grid>
+              <TextBlock x:Name="Time" Text="00:00:00" Foreground="#74634B" FontSize="13.5" FontFamily="Segoe UI Semibold" Typography.NumeralAlignment="Tabular"/>
+            </StackPanel>
+            <Button Grid.Column="1" x:Name="RateEdit" Style="{StaticResource Click}" HorizontalAlignment="Right" Padding="4,2" Margin="6,0,-4,0" ToolTip="点击修改工资与作息">
+              <Viewbox StretchDirection="DownOnly" MaxWidth="142">
+                <StackPanel Orientation="Horizontal">
+                  <TextBlock x:Name="Unit" Text="日薪" FontSize="12" Margin="0,0,6,0" VerticalAlignment="Center"/>
+                  <TextBlock x:Name="Rate" Text="¥320" FontSize="13.5" FontFamily="Segoe UI Semibold" Foreground="#594931"/>
+                </StackPanel>
+              </Viewbox>
+            </Button>
+          </Grid>
+          <Border x:Name="TotalRow" Grid.Row="4" Height="45" BorderThickness="0,1,0,0" BorderBrush="#E8DABC">
+            <Grid Margin="-5,4,-5,6">
+              <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+              <Button x:Name="EditTotal" Style="{StaticResource Click}" Padding="5,0" AutomationProperties.Name="累积已赚设置">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                  <Viewbox Width="16" Height="16" Margin="0,1,6,0">
+                    <Canvas Width="20" Height="20" SnapsToDevicePixels="False">
+                      <Path Stroke="#AA7A38" StrokeThickness="1.6" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                            Data="M2,5 A8,3 0 1 0 18,5 A8,3 0 1 0 2,5 M2,5 V10 C2,14 18,14 18,10 V5 M2,10 V15 C2,19 18,19 18,15 V10"/>
+                    </Canvas>
+                  </Viewbox>
+                  <TextBlock Text="累积已赚" Foreground="#695335" FontSize="12.5" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                </StackPanel>
+              </Button>
+              <Button x:Name="RefreshTotal" Grid.Column="1" HorizontalAlignment="Right" Padding="5,0" Style="{StaticResource Click}"
+                      ToolTip="单击立即刷新今日和累积金额" AutomationProperties.Name="刷新已赚金额">
+                <Viewbox StretchDirection="DownOnly">
+                  <StackPanel Orientation="Horizontal" UseLayoutRounding="False" SnapsToDevicePixels="False" TextOptions.TextFormattingMode="Ideal">
+                    <TextBlock Text="¥" FontSize="14" Foreground="{StaticResource Accent}" FontFamily="Segoe UI Semibold" VerticalAlignment="Bottom" Margin="0,0,4,2"/>
+                    <Grid>
+                      <TextBlock x:Name="TotalMoney" Text="0.00" FontFamily="Segoe UI Semibold" FontSize="20"
+                                 Typography.NumeralAlignment="Tabular" Foreground="{StaticResource Ink}"/>
+                    </Grid>
+                  </StackPanel>
+                </Viewbox>
+              </Button>
+            </Grid>
+          </Border>
+        </Grid>
+        <StackPanel x:Name="Small" Visibility="Collapsed" Orientation="Horizontal" HorizontalAlignment="Right" Margin="12,0,4,0">
+          <TextBlock x:Name="SmallDemo" VerticalAlignment="Center" Margin="0,0,6,0" Text="示例" Foreground="#895C23" FontSize="10.5"/>
+          <StackPanel x:Name="MiniAmount" Cursor="Hand" Background="Transparent" Orientation="Horizontal" VerticalAlignment="Center"
+                      UseLayoutRounding="False" SnapsToDevicePixels="False" TextOptions.TextFormattingMode="Ideal">
+            <TextBlock FontFamily="Segoe UI Semibold" Foreground="{StaticResource Accent}" FontSize="20" Text="¥ "/>
+            <Grid>
+              <TextBlock x:Name="SmallMoney" FontFamily="Segoe UI Semibold" Typography.NumeralAlignment="Tabular" FontSize="20" Text="0.00"/>
+            </Grid>
+          </StackPanel>
+          <Button x:Name="Unfold" Style="{StaticResource IconButton}" Width="25" Padding="0,0,6,0" ToolTip="展开悬浮窗" AutomationProperties.Name="展开悬浮窗">
+            <Path Style="{StaticResource LineIcon}" Data="M 1,5 L1,1 5,1 M 12,8 L12,12 8,12 M1,1 L5,5 M12,12 L8,8"/>
+          </Button>
+        </StackPanel>
+      </Grid>
+    </Border>
+    <Grid x:Name="ResizeEdges" Visibility="Collapsed" Margin="-4" ToolTip="拖动调整大小，双击恢复默认大小">
+      <Grid.Resources>
+        <Style TargetType="Border">
+          <Setter Property="Background" Value="#01000000"/>
+        </Style>
+      </Grid.Resources>
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="13"/><ColumnDefinition Width="*"/><ColumnDefinition Width="13"/>
+      </Grid.ColumnDefinitions>
+      <Grid.RowDefinitions>
+        <RowDefinition Height="13"/><RowDefinition Height="*"/><RowDefinition Height="13"/>
+      </Grid.RowDefinitions>
+      <Border Grid.Row="0" Grid.Column="0" Cursor="SizeNWSE"/>
+      <Border Grid.Row="0" Grid.Column="1" Cursor="SizeNS" VerticalAlignment="Top" Height="9"/>
+      <Border Grid.Row="0" Grid.Column="2" Cursor="SizeNESW"/>
+      <Border Grid.Row="1" Grid.Column="0" Cursor="SizeWE" HorizontalAlignment="Left" Width="9"/>
+      <Border Grid.Row="1" Grid.Column="2" Cursor="SizeWE" HorizontalAlignment="Right" Width="9"/>
+      <Border Grid.Row="2" Grid.Column="0" Cursor="SizeNESW"/>
+      <Border Grid.Row="2" Grid.Column="1" Cursor="SizeNS" VerticalAlignment="Bottom" Height="9"/>
+      <Border Grid.Row="2" Grid.Column="2" Cursor="SizeNWSE"/>
+    </Grid>
+  </Grid>
+</Window>
