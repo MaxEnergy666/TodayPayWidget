@@ -2,7 +2,7 @@
 
 Windows 桌面上的迷你计薪器。按日薪、时薪或月薪估算今天已经赚了多少，展开后还能看计薪时长、当日进度和累积收入。
 
-**[下载 Windows 版 · 实时工资.exe](outputs/实时工资.exe?raw=true)**　·　[安装和首次设置](#安装和首次设置)　·　[操作速查](#操作速查)
+**[下载 Windows 单文件版](https://github.com/MaxEnergy666/TodayPayWidget/releases/latest/download/TodayPayWidget.exe)**　·　[完整 ZIP 与更新说明](https://github.com/MaxEnergy666/TodayPayWidget/releases/latest)　·　[安装和首次设置](#安装和首次设置)　·　[操作速查](#操作速查)
 
 ## 功能演示
 
@@ -22,10 +22,16 @@ Windows 桌面上的迷你计薪器。按日薪、时薪或月薪估算今天已
 
 适用于安装了 .NET Framework 4.8 的 Windows 10 或 Windows 11。程序是单文件版，无需安装向导。
 
-1. [下载实时工资.exe](outputs/实时工资.exe?raw=true)。如果打开了 GitHub 文件页，点击 **Download raw file**。也可以从仓库的 **Code → Download ZIP** 下载整个项目，解压后打开 `outputs` 文件夹。
-2. 将 `实时工资.exe` 放在愿意长期保留的位置，双击运行。首次启动会在桌面右下角显示带“示例”标记的迷你窗。
+1. [下载单文件版 TodayPayWidget.exe](https://github.com/MaxEnergy666/TodayPayWidget/releases/latest/download/TodayPayWidget.exe)，或在 [最新版本](https://github.com/MaxEnergy666/TodayPayWidget/releases/latest) 的 **Assets** 中下载 Windows ZIP 包并解压。
+2. 将程序放在愿意长期保留的位置，在 Windows 资源管理器中双击 `TodayPayWidget.exe` 或解压后的 `实时工资.exe`。首次启动会在桌面右下角显示带“示例”标记的迷你窗。
 3. 点击金额右侧的展开图标，再点齿轮打开 **计薪设置**。选择计薪方式，填写工资、工作日和作息。需要累积收入时，再设置入职日期和累积周期。
 4. 点击 **保存并应用**。如果希望每次登录 Windows 时自动显示迷你窗，可在同一页面开启 **开机自启动**。
+
+### 从 ChatGPT、Codex 或开发工具的终端启动
+
+有些工具在退出或更新时会一并关闭从终端启动的程序。需要从这类终端启动时，下载 Windows ZIP 包，解压后在该目录的 PowerShell 中运行 `.\Start-Widget.ps1`。脚本会请 Windows 资源管理器打开同目录的程序，已运行的悬浮窗会保留原来的显示或隐藏状态。
+
+如果当前实例是从受管理的终端直接启动的，先在完整窗口右上角点 **×** 退出一次，再通过脚本或资源管理器启动。日常双击运行和 Windows 登录自启动都无需运行脚本。
 
 <details>
 <summary>查看计薪设置示例</summary>
@@ -54,7 +60,7 @@ Windows 桌面上的迷你计薪器。按日薪、时薪或月薪估算今天已
 
 工资和作息保存在 `%LOCALAPPDATA%\TodayPayWidget\settings.xml`，迷你窗大小保存在同一目录的 `settings.mini.xml`。程序离线计算，分享程序时无需附带这两个文件。
 
-卸载前先关闭开机自启动并保存，然后退出程序，删除 `实时工资.exe`。如需保留配置供下次使用，保留上述设置文件即可。
+卸载前先关闭开机自启动并保存，然后退出程序，删除下载的程序和可选的启动脚本。如需保留配置供下次使用，保留上述设置文件即可。
 
 ## 从源码构建
 
@@ -63,6 +69,9 @@ Windows 桌面上的迷你计薪器。按日薪、时薪或月薪估算今天已
 ```powershell
 # 构建单文件程序，输出到 outputs 目录
 .\work\build.ps1 -Release
+
+# 通过 Windows 资源管理器启动，避免开发工具退出或更新时把悬浮窗一同关闭
+.\work\Start-Widget.ps1 -Path .\outputs\实时工资.exe
 
 # 运行计薪逻辑和桌面界面测试
 .\work\build.ps1 -Test

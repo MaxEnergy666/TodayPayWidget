@@ -7,8 +7,8 @@ using System.Windows.Threading;
 [assembly: AssemblyTitle("实时工资")]
 [assembly: AssemblyDescription("桌面实时工资计算器")]
 [assembly: AssemblyProduct("实时工资")]
-[assembly: AssemblyVersion("1.10.0.0")]
-[assembly: AssemblyFileVersion("1.10.0.0")]
+[assembly: AssemblyVersion("1.10.1.0")]
+[assembly: AssemblyFileVersion("1.10.1.0")]
 namespace TodayPay
 {
     internal class Program
